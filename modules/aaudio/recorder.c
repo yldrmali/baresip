@@ -199,8 +199,14 @@ static int open_recorder_stream(struct ausrc_st *st) {
 	AAudioStreamBuilder_setSessionId(builder, AAUDIO_SESSION_ID_ALLOCATE);
 	AAudioStreamBuilder_setUsage(builder,
 		AAUDIO_USAGE_VOICE_COMMUNICATION);
+	/* Not LOW_LATENCY: Android attaches the platform's software echo
+	 * canceller / noise suppressor (pre-processing for the
+	 * VOICE_COMMUNICATION preset) only to normal capture; on a fast or
+	 * raw record thread it accepts hardware effects only. Boards without
+	 * hardware AEC (Everglory rk3566_u) would get no AEC at all.
+	 * Costs ~10-20 ms of capture latency. */
 	AAudioStreamBuilder_setPerformanceMode(builder,
-		AAUDIO_PERFORMANCE_MODE_LOW_LATENCY);
+		AAUDIO_PERFORMANCE_MODE_NONE);
 	AAudioStreamBuilder_setInputPreset(builder,
 		AAUDIO_INPUT_PRESET_VOICE_COMMUNICATION);
 	if (device_id >= 0)
