@@ -154,8 +154,9 @@ static int open_recorder_stream(struct ausrc_st *st) {
 	AAudioStreamBuilder_setSessionId(builder, AAUDIO_SESSION_ID_ALLOCATE);
 	AAudioStreamBuilder_setUsage(builder,
 		AAUDIO_USAGE_VOICE_COMMUNICATION);
+	/* pre-processing effects (AEC, NS) are not applied to fast capture */
 	AAudioStreamBuilder_setPerformanceMode(builder,
-		AAUDIO_PERFORMANCE_MODE_LOW_LATENCY);
+		AAUDIO_PERFORMANCE_MODE_NONE);
 	AAudioStreamBuilder_setInputPreset(builder,
 		AAUDIO_INPUT_PRESET_VOICE_COMMUNICATION);
 	if (device_id >= 0)
