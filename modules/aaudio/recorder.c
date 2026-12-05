@@ -160,6 +160,10 @@ static int open_recorder_stream(struct ausrc_st *st) {
 		AAUDIO_INPUT_PRESET_VOICE_COMMUNICATION);
 	if (device_id >= 0)
 		AAudioStreamBuilder_setDeviceId(builder, device_id);
+	/* Android's default differs and it currently provides 480 frames (60 ms),
+   * and AudioFlinger drops audio when the callback is late. */
+	AAudioStreamBuilder_setBufferCapacityInFrames(builder,
+		(int32_t)(st->src_prm.srate * 2 / 5));
 	AAudioStreamBuilder_setDataCallback(builder, &dataCallback, st);
 	AAudioStreamBuilder_setErrorCallback(builder, &errorCallback, st);
 
