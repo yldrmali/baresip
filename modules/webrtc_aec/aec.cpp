@@ -98,6 +98,13 @@ int webrtc_aec_alloc(struct aec **stp, void **ctx, struct aufilt_prm *prm)
 		goto out;
 	}
 
+	{
+		AudioProcessing::Config apm_config;
+		apm_config.echo_canceller.enabled = true;
+		apm_config.high_pass_filter.enabled = true;
+		aec->inst->ApplyConfig(apm_config);
+	}
+
  out:
 	if (err)
 		mem_deref(aec);
